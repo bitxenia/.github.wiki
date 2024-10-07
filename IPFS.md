@@ -1,8 +1,8 @@
 [_InterPlanetary File System_](https://ipfs.tech/developers/) (IPFS) es un es un conjunto modular de protocolos para organizar y transferir datos que conforman un _file system_ descentralizado, siguiendo los principios del [_content addressing_](https://docs.ipfs.tech/concepts/glossary/#content-addressing) y _peer-to_peer networking_.
 
-# IPFS para aplicaciones comunitarias
-
 En esta sección no se va a entrar en detalle de cómo funciona IPFS, sinó más bien en cómo podemos utilizar su ecosistema para la implmentación y despliegue de las aplicaciones que venimos a analizar, aplicaciones comunitarias, distribuídas y descentralizadas.
+
+# IPFS para aplicaciones comunitarias
 
 El ecosistema de IPFS nos ofrece una alternativa a utilizar la web actual y protocolos existentes de representación, transferencia y enrutamiento de datos, como es el caso de _HTTP_. En el cual existen problemas que atentan contra la naturaleza de este tipo de aplicaciones.
 
@@ -14,7 +14,9 @@ Por otro lado, gracias al _content addressing_, donde los datos se obtienen a tr
 
 # Casos de uso dentro de IPFS
 
-Para probar la viabilidad de IPFS como ecosistema para la implementación y despliegue de aplicaciones comunitarias, distribuídas y descentralizadas, se van a analizar 3 distintos casos de uso 
+Para probar la viabilidad de IPFS como ecosistema para la implementación y despliegue de aplicaciones comunitarias, distribuídas y descentralizadas, se van a analizar 3 distintos casos de uso, un sitio web estático, una enciclopedia colaborativa y una aplicación de comunicación en tiempo real.
+
+## Sitio web estático
 
 
 
