@@ -30,7 +30,9 @@ Los sitios web estáticos son uno de los principales casos de uso de IPFS. Estos
 
 Cualquiera puede publicar su sitio web en la red de IPFS a través de un nodo local de manera gratiuta y en tan solo unos minutos. IPFS provee un [simple tutorial](https://docs.ipfs.tech/how-to/websites-on-ipfs/single-page-website/) en su página de cómo realizarlo. Es por eso que acá no vamos a hacer énfasis en cómo hacerlo, sino en que implicaciones tiene y que alternativas existen para publicar en IPFS.
 
-Al subir un archivo, puede ser un simple html por ejemplo, este se transforma en una representación de contenido direccionable mediante un _Content identifier_. Desde ese momento cualquierla de la red que quisiese podría obtenerlo buscandolo por su _CID_. 
+Al subir un archivo, puede ser un simple HTMLpor ejemplo, este se transforma en una representación de contenido direccionable mediante un _Content identifier_. Desde ese momento cualquierla de la red que quisiese podría obtenerlo buscandolo por su _CID_.
+
+Sin embargo hasta este momento no se asegura la persistencia del archivoy puede que deje de ser accesible luego de un tiempo. Algo muy importante de IPFS es que los nodos tratan a la data que guardan como una _cache_, significando que nos hay ninguna garantía que la data va a seguir almacenandose. Es por esto que existe el _pinning_ que mencionamos anteriormente, "_pinear_" un archivo le dice al nodo que trate a esa data como esencial y que no la descarte. Entonces si "_pineamos_" el archivo HTML que subimos ya va a estar disponible siempre? No exactamente, ya que todavía depende de que nuestro nodo esté activo o que otros nodos que hayan accedido al archivo aún lo tengan en su cache para que otros puedan accederlo, y mejor aún sería que otros nodos "_pineen_" el archivo para aumentar aún más su disponibilidad.
 
 - Hablar de DNS, explicar cómo funcionan los dominios en IPFS y mencionar proyectos como ENS (Ethereum Name Service) o Unstoppable Domains, que ofrecen alternativas para el direccionamiento en la web descentralizada.
 - Hablar de tecnologias compatibles para el desarrollo de código.
