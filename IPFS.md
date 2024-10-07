@@ -1,29 +1,32 @@
-[_InterPlanetary File System_](https://ipfs.tech/developers/) (IPFS) es un es un conjunto modular de protocolos para organizar y transferir datos que conforman un _file system_ descentralizado, siguiendo los principios del [_content addressing_](https://docs.ipfs.tech/concepts/glossary/#content-addressing) y _peer-to_peer networking_.
+[_InterPlanetary File System_](https://ipfs.tech/developers/) (IPFS) es un conjunto modular de protocolos para organizar y transferir datos que conforman un _file system_ descentralizado, siguiendo los principios del [_content addressing_](https://docs.ipfs.tech/concepts/glossary/#content-addressing) y _peer-to_peer networking_.
 
-En esta sección no se va a entrar en detalle de cómo funciona IPFS, sinó más bien en cómo podemos utilizar su ecosistema para la implmentación y despliegue de las aplicaciones que venimos a analizar, aplicaciones comunitarias, distribuídas y descentralizadas.
+En esta sección no se va a entrar en detalle de cómo funciona IPFS, sino más bien en cómo podemos utilizar su ecosistema para la implementación y despliegue de las aplicaciones que venimos a analizar, aplicaciones comunitarias, distribuídas y descentralizadas.
 
 # IPFS para aplicaciones comunitarias
 
-El ecosistema de IPFS nos ofrece una alternativa a utilizar la web actual y protocolos existentes de representación, transferencia y enrutamiento de datos, como es el caso de _HTTP_. En el cual existen problemas que atentan contra la naturaleza de este tipo de aplicaciones.
+El ecosistema de IPFS nos ofrece una alternativa a la web actual y protocolos existentes, como es el caso de _HTTP_, en el cual se presentan varios problemas para aplicaciones comunitarias.
 
-Su punto más importante y que más se acemeja a la filosofía de este tipo de aplicaciones es que es un protocolo **descentralizado** por naturaleza. La red de IPFS es abierta, distribuída y participatoría. No existe una entidad única que controle o sea dueña de IPFS; sinó que es un proyecto mantenido por la comunidad y donde cualquiera puede ser parte de su red.
+Su punto más importante, y el que mejor se alinea con la filosofía de estas aplicaciones comunitarias, es que IPFS es un protocolo **descentralizado** por naturaleza. La red de IPFS es abierta, distribuida y participatoria. No existe una entidad única que controle o sea dueña de IPFS; es un proyecto mantenido por la comunidad, donde cualquiera puede ser parte de su red.
 
-Esto último permite que no sea obligatorio depender de un servicio de terceros para el despliegue de aplicaciones, el cual tiene un costo que no siempre puede accederse, sinó que potencialmente sea la misma gente que las usa, donando parte del cómputo de su dispositivo, las que colaboren a mantener desplegada la aplicación. Logrando así un despliegue distribuído y colaborativo. IPFS nos permite esto a través del _pin_ de archivos, donde un nodo puede optar por mantener permanentemente un determinado archivo, y así poder compartirlo cuando se lo necesite.
+Esta descentralización permite que no sea obligatorio depender de un servicio de terceros para el despliegue de aplicaciones, lo cual puede tener un costo que no siempre es accesible. Potencialmente, las mismas personas que usan estas aplicaciones pueden donar parte del cómputo de su dispositivo para colaborar en mantenerlas activas, logrando así un despliegue distribuido y colaborativo. IPFS facilita esto a través del pin de archivos, donde un nodo puede optar por mantener permanentemente un archivo y compartirlo cuando sea necesario.
 
-Por otro lado, gracias al _content addressing_, donde los datos se obtienen a través de su contenido y no por su ubicación, cada archivo tiene un _Content identifier_ (CID) único. Ofreciendo una dirección permamente accesible desde múltiples localizaciones. Permitiendo así ser resistente a interrupciones de servicio; o más importante para este tipo de aplicaciónes, más resistente a la censura. A diferencia de _location-based addressing_, como es el caso de _HTTP_, donde la solicitud está atada directamente a la dirección _IP_ de un servidor físico y donde es mucho más fácil bloquearlo.
+Por otro lado, gracias al content addressing, donde los datos se obtienen a través de su contenido y no por su ubicación, cada archivo tiene un Content identifier (CID) único, ofreciendo una dirección permanente accesible desde múltiples localizaciones. Esto permite que las aplicaciones sean resistentes a interrupciones de servicio y, lo más importante para este tipo de aplicaciones, sean más resistentes a la censura. A diferencia de _location-based addressing_, como es el caso de _HTTP_, donde la solicitud está atada directamente a la dirección _IP_ de un servidor físico y donde es mucho más fácil bloquearlo.
 
-Sin embargo, no todo son ventajas. Generalmente, los sistemas distribuidos descentralizados son inherentemente ineficientes. La eficiencia es lo que se compromete a cambio de los beneficios mencionados. Por eso, IPFS no es la solución para todos los problemas, pero puede ser muy útil cuando se aprovechan estos beneficios. Hablaremos más en detalle de las ventajas y desventajas viendo ejemplos especificos de implementación a continuación.
+Sin embargo, no todo son ventajas. Generalmente, los sistemas distribuidos descentralizados son inherentemente ineficientes en su velocidad. La eficiencia es lo que se compromete a cambio de los beneficios mencionados. Por eso, IPFS no es la solución para todos los problemas, pero puede ser muy útil cuando se aprovechan estos beneficios. 
+
+A continuación, exploraremos con mayor detalle las ventajas y desventajas de IPFS a través de ejemplos específicos de implementación, proporcionando además más detalles sobre su funcionamiento en estos casos.
 
 # Casos de uso dentro de IPFS
 
-Para analizar la viabilidad de IPFS como ecosistema para la implementación y despliegue de aplicaciones comunitarias, distribuídas y descentralizadas, se van a probar 3 distintos casos de uso, un sitio web estático, una enciclopedia colaborativa y una aplicación de comunicación en tiempo real.
+Para analizar la viabilidad de IPFS como ecosistema para la implementación y despliegue de aplicaciones comunitarias, distribuídas y descentralizadas, se van a probar 3 distintos casos de uso, un sitio web estático, una enciclopedia colaborativa y una aplicación de comunicación en tiempo real. Estos casos de uso fueron seleccionados para ilustrar la versatilidad de IPFS en diferentes tipos de aplicaciones descentralizadas.
 
 ## Sitio web estático
 
-- Hablar de DNS
-- Hablar de tecnologias compatibles
+- Hablar de DNS, explicar cómo funcionan los dominios en IPFS y mencionar proyectos como ENS (Ethereum Name Service) o Unstoppable Domains, que ofrecen alternativas para el direccionamiento en la web descentralizada.
+- Hablar de tecnologias compatibles para el desarrollo de código.
 - Hablar de como deployar pagina simple de 1 archivo o múltiples
 - Hablar de Fleek y por qué tiene desventajas "centralizadas"
 - Hablar de servicios de pinneo y sus contrapartes comunitarias
-- 
+- Hablar de limitaciones en actualización de contenidos y que alternativas hay
+- Hablar de content addressing en este contexto indicando cómo el CID reemplaza las URLs tradicionales.
 
