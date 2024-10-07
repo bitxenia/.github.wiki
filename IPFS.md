@@ -12,11 +12,18 @@ Esto último permite que no sea obligatorio depender de un servicio de terceros 
 
 Por otro lado, gracias al _content addressing_, donde los datos se obtienen a través de su contenido y no por su ubicación, cada archivo tiene un _Content identifier_ (CID) único. Ofreciendo una dirección permamente accesible desde múltiples localizaciones. Permitiendo así ser resistente a interrupciones de servicio; o más importante para este tipo de aplicaciónes, más resistente a la censura. A diferencia de _location-based addressing_, como es el caso de _HTTP_, donde la solicitud está atada directamente a la dirección _IP_ de un servidor físico y donde es mucho más fácil bloquearlo.
 
+Sin embargo, no todo son ventajas. Generalmente, los sistemas distribuidos descentralizados son inherentemente ineficientes. La eficiencia es lo que se compromete a cambio de los beneficios mencionados. Por eso, IPFS no es la solución para todos los problemas, pero puede ser muy útil cuando se aprovechan estos beneficios. Hablaremos más en detalle de las ventajas y desventajas viendo ejemplos especificos de implementación a continuación.
+
 # Casos de uso dentro de IPFS
 
-Para probar la viabilidad de IPFS como ecosistema para la implementación y despliegue de aplicaciones comunitarias, distribuídas y descentralizadas, se van a analizar 3 distintos casos de uso, un sitio web estático, una enciclopedia colaborativa y una aplicación de comunicación en tiempo real.
+Para analizar la viabilidad de IPFS como ecosistema para la implementación y despliegue de aplicaciones comunitarias, distribuídas y descentralizadas, se van a probar 3 distintos casos de uso, un sitio web estático, una enciclopedia colaborativa y una aplicación de comunicación en tiempo real.
 
 ## Sitio web estático
 
-
+- Hablar de DNS
+- Hablar de tecnologias compatibles
+- Hablar de como deployar pagina simple de 1 archivo o múltiples
+- Hablar de Fleek y por qué tiene desventajas "centralizadas"
+- Hablar de servicios de pinneo y sus contrapartes comunitarias
+- 
 
