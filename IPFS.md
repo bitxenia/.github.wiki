@@ -12,7 +12,7 @@ Esta descentralización permite que no sea obligatorio depender de un servicio d
 
 Por otro lado, gracias al content addressing, donde los datos se obtienen a través de su contenido y no por su ubicación, cada archivo tiene un Content identifier (CID) único, ofreciendo una dirección permanente accesible desde múltiples localizaciones. Esto permite que las aplicaciones sean resistentes a interrupciones de servicio y, lo más importante para este tipo de aplicaciones, sean más resistentes a la censura. A diferencia de _location-based addressing_, como es el caso de _HTTP_, donde la solicitud está atada directamente a la dirección _IP_ de un servidor físico y donde es mucho más fácil bloquearlo.
 
-Sin embargo, no todo son ventajas. Generalmente, los sistemas distribuidos descentralizados son inherentemente ineficientes en su velocidad. La eficiencia es lo que se compromete a cambio de los beneficios mencionados. Por eso, IPFS no es la solución para todos los problemas, pero puede ser muy útil cuando se aprovechan estos beneficios. 
+Sin embargo, no todo son ventajas. Generalmente, los sistemas distribuidos descentralizados son inherentemente ineficientes en su velocidad. La eficiencia es lo que se compromete a cambio de los beneficios mencionados. Por esto y otras razones que veremos más adelante, IPFS no es la solución para todos los problemas, pero puede ser muy útil cuando se aprovechan estos beneficios. 
 
 A continuación, exploraremos con mayor detalle las ventajas y desventajas de IPFS a través de ejemplos específicos de implementación, proporcionando además más detalles sobre su funcionamiento en estos casos.
 
