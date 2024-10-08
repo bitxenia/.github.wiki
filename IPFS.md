@@ -36,6 +36,9 @@ Sin embargo hasta este momento no se asegura la persistencia del archivoy puede 
 
 Es por esto que si se desea que los datos queden disponibles sin necesidad que el nodo local esté activo existen opciones como los _collaborative clusters_ o _pinning services_, que actuan pinneando los archivos en múltiples nodos, aumentando mucho su disponibilidad.
 
+### Servicios de "pinneo"
+
+### Clusters colaborativos
 
 
 - Hablar de DNS, explicar cómo funcionan los dominios en IPFS y mencionar proyectos como ENS (Ethereum Name Service) o Unstoppable Domains, que ofrecen alternativas para el direccionamiento en la web descentralizada.
