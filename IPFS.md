@@ -36,7 +36,7 @@ Sin embargo hasta este momento no se asegura la persistencia del archivoy puede 
 
 Es por esto que si se desea que los datos queden disponibles sin necesidad que el nodo local esté activo existen opciones como los _collaborative clusters_ o _pinning services_, que actuan pinneando los archivos en múltiples nodos, aumentando mucho su disponibilidad.
 
-### Servicios de "pinneo"
+### Servicios de _pinning_
 
 ### Clusters colaborativos
 
