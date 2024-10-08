@@ -34,6 +34,10 @@ Al subir un archivo, puede ser un simple HTMLpor ejemplo, este se transforma en 
 
 Sin embargo hasta este momento no se asegura la persistencia del archivoy puede que deje de ser accesible luego de un tiempo. Algo muy importante de IPFS es que los nodos tratan a la data que guardan como una _cache_, significando que nos hay ninguna garantía que la data va a seguir almacenandose. Es por esto que existe el _pinning_ que mencionamos anteriormente, "_pinear_" un archivo le dice al nodo que trate a esa data como esencial y que no la descarte. Entonces si "_pineamos_" el archivo HTML que subimos ya va a estar disponible siempre? No exactamente, ya que todavía depende de que nuestro nodo esté activo o que otros nodos que hayan accedido al archivo aún lo tengan en su cache para que otros puedan accederlo, y mejor aún sería que otros nodos "_pineen_" el archivo para aumentar aún más su disponibilidad.
 
+Es por esto que si se desea que los datos queden disponibles sin necesidad que el nodo local esté activo existen opciones como los _collaborative clusters_ o _pinning services_, que actuan pinneando los archivos en múltiples nodos, aumentando mucho su disponibilidad.
+
+
+
 - Hablar de DNS, explicar cómo funcionan los dominios en IPFS y mencionar proyectos como ENS (Ethereum Name Service) o Unstoppable Domains, que ofrecen alternativas para el direccionamiento en la web descentralizada.
 - Hablar de tecnologias compatibles para el desarrollo de código.
 - Hablar de como deployar pagina simple de 1 archivo o múltiples
