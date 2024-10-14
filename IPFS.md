@@ -22,7 +22,7 @@ A continuación, exploraremos con mayor detalle las ventajas y desventajas de IP
 
 Para analizar la viabilidad de IPFS como ecosistema para la implementación y despliegue de aplicaciones comunitarias, distribuídas y descentralizadas, se van a probar 3 distintos casos de uso, un sitio web estático, una enciclopedia colaborativa y una aplicación de comunicación en tiempo real. Estos casos de uso fueron seleccionados para ilustrar la versatilidad de IPFS en diferentes tipos de aplicaciones descentralizadas.
 
-## Sitio web estático
+# Sitio web estático
 
 Si bien un sitio web estático no es algo comunitario de por si, principalmente ya que carece de una interacción que pueda haber con los usuarios, nos es útil para introducir los conceptos que IPFS provee.
 
@@ -31,6 +31,8 @@ Los sitios web estáticos son uno de los principales casos de uso de IPFS. Estos
 Cualquiera puede publicar su sitio web en la red de IPFS a través de un nodo local de manera gratiuta y en tan solo unos minutos. IPFS provee un [simple tutorial](https://docs.ipfs.tech/how-to/websites-on-ipfs/single-page-website/) en su página de cómo realizarlo. Es por eso que acá no vamos a hacer énfasis en cómo hacerlo, sino en que implicaciones tiene y que alternativas existen para publicar en IPFS.
 
 Al subir un archivo, puede ser un simple HTML por ejemplo, este se transforma en una representación de contenido direccionable mediante un _Content identifier_. Desde ese momento cualquierla de la red que quisiese podría obtenerlo buscandolo por su _CID_.
+
+## Persistencia
 
 Sin embargo hasta este momento no se asegura la persistencia del archivo y puede que deje de ser accesible luego de un tiempo. Algo muy importante de IPFS es que los nodos tratan a la data que guardan como una _cache_, significando que no hay ninguna garantía que la data va a seguir almacenandose. Es por esto que existe el _pinning_ que mencionamos anteriormente, "_pinear_" un archivo le dice al nodo que trate a esa data como esencial y que no la descarte. Entonces si "_pineamos_" el archivo HTML que subimos ya va a estar disponible siempre? No exactamente, ya que todavía depende de que nuestro nodo esté activo o que otros nodos que hayan accedido al archivo aún lo tengan en su cache para que otros puedan accederlo, y mejor aún sería que otros nodos "_pineen_" el archivo para aumentar aún más su disponibilidad.
 
@@ -46,4 +48,7 @@ Entonces si no podemos usar servicios de _pinning_ porque no se cuenta con diner
 
 La alternativa son los cluster colaborativos. Estos son grupos de nodos de IPFS que actuan colaborativamente para "pinear" el contenido que se agregue al **cluster**, por uno o múltiples peers. Esto es muy poderoso, ya que podemos lograr que la propia gente elija colaborar con su nodo local para el "pinneo" de la aplicación. Logrando así, que potencialmente la propia gente que utiliza la aplicación sea la mantenga colaborativamente, perfecto para la filosofía de estas aplicaciones.
 
+El problema de esta alternativa es que es muy poco utilizada, por lo tanto no existe actualmente una forma fácil de creación, seguimiento y descubrimiento de estos clusters. IPFS cuenta con una [página](https://collab.ipfscluster.io/) con algunos clusters de los cuales se puede colaborar, el problema es que estos clusters obligan a los nodos a "pinear" la totalidad de sus archivos, haciendolo poco conveniente.
+
+## Mutabilidad
 
