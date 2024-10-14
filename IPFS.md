@@ -44,15 +44,6 @@ Mirandolo desde el punto de vista de las aplicaciones comunitarias, estos servic
 ### Clusters colaborativos
 Entonces si no podemos usar servicios de _pinning_ porque no se cuenta con dinero o no se quiere centralizar, que se puede utilizar ya que igualmente va a ser necesario que hayan nodos que "pinneen" los datos.
 
-La alternativa son los cluster colaborativos. Estos son grupos de nodos de IPFS que actuan colaborativamente para "pinear" el contenido que se agregue al **cluster**, por uno o múltiples peers. Esto es muy poderoso, ya que podemos lograr que la propia gente elija colaborar con su nodo local para el "pinneo" de la aplicación.
+La alternativa son los cluster colaborativos. Estos son grupos de nodos de IPFS que actuan colaborativamente para "pinear" el contenido que se agregue al **cluster**, por uno o múltiples peers. Esto es muy poderoso, ya que podemos lograr que la propia gente elija colaborar con su nodo local para el "pinneo" de la aplicación. Logrando así, que potencialmente la propia gente que utiliza la aplicación sea la mantenga colaborativamente, perfecto para la filosofía de estas aplicaciones.
 
-
-
-- Hablar de DNS, explicar cómo funcionan los dominios en IPFS y mencionar proyectos como ENS (Ethereum Name Service) o Unstoppable Domains, que ofrecen alternativas para el direccionamiento en la web descentralizada.
-- Hablar de tecnologias compatibles para el desarrollo de código.
-- Hablar de como deployar pagina simple de 1 archivo o múltiples
-- Hablar de Fleek y por qué tiene desventajas "centralizadas"
-- Hablar de servicios de pinneo y sus contrapartes comunitarias
-- Hablar de limitaciones en actualización de contenidos y que alternativas hay
-- Hablar de content addressing en este contexto indicando cómo el CID reemplaza las URLs tradicionales.
 
