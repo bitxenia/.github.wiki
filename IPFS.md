@@ -34,12 +34,18 @@ Al subir un archivo, puede ser un simple HTML por ejemplo, este se transforma en
 
 Sin embargo hasta este momento no se asegura la persistencia del archivo y puede que deje de ser accesible luego de un tiempo. Algo muy importante de IPFS es que los nodos tratan a la data que guardan como una _cache_, significando que no hay ninguna garantía que la data va a seguir almacenandose. Es por esto que existe el _pinning_ que mencionamos anteriormente, "_pinear_" un archivo le dice al nodo que trate a esa data como esencial y que no la descarte. Entonces si "_pineamos_" el archivo HTML que subimos ya va a estar disponible siempre? No exactamente, ya que todavía depende de que nuestro nodo esté activo o que otros nodos que hayan accedido al archivo aún lo tengan en su cache para que otros puedan accederlo, y mejor aún sería que otros nodos "_pineen_" el archivo para aumentar aún más su disponibilidad.
 
-Es por esto que si se desea que los datos queden disponibles sin necesidad que el nodo local esté activo existen opciones como los _pinning services_ o _collaborative clusters_, que actuan pinneando los archivos en múltiples nodos, aumentando mucho su disponibilidad.
+Es por esto que si se desea que los datos queden disponibles sin necesidad que el nodo local esté activo existen opciones como los _pinning services_ o _collaborative clusters_, que actuan pinneando los archivos en múltiples nodos, aumentando no solo su disponibilidad sino también su distribución, la cual va a lograr que sea mucho más rápido el acceso a los archivos.
 
 ### Servicios de _pinning_
+La manera más fácil de asegurarse que los datos estén disponibles y se persistan es usar un servicio de _pinning_. Estos servicios corren muchos nodos que _pinnean_ tus archivos, de esta manera ya no sería necesario contar con un nodo local que tenga los tenga.
 
+Mirandolo desde el punto de vista de las aplicaciones comunitarias, estos servicios no van muy de la mano con su filosofía. Por un lado porque estos servicios no son gratis, ya que se están usando los nodos que ellos proveen, lo cual cuesta cómputo y espacio en disco. Y por otro lado, hasta más importante, que se pasa a depender de estos servicios, en escencia se está centralizando. Si por alguna razón el servicio dejara de "pinnear" los archivos, estos pueden perderse por completo y esto rompe completamente con la naturaleza de estas aplicaciones.
 
 ### Clusters colaborativos
+Entonces si no podemos usar servicios de _pinning_ porque no se cuenta con dinero o no se quiere centralizar, que se puede utilizar ya que igualmente va a ser necesario que hayan nodos que "pinneen" los datos.
+
+La alternativa son los cluster colaborativos. Estos son grupos de nodos de IPFS que actuan colaborativamente para "pinear" el contenido que se agregue al **cluster**, por uno o múltiples peers. Esto es muy poderoso, ya que podemos lograr que la propia gente elija colaborar con su nodo local para el "pinneo" de la aplicación.
+
 
 
 - Hablar de DNS, explicar cómo funcionan los dominios en IPFS y mencionar proyectos como ENS (Ethereum Name Service) o Unstoppable Domains, que ofrecen alternativas para el direccionamiento en la web descentralizada.
