@@ -53,4 +53,6 @@ El problema de esta alternativa es que es muy poco utilizada, por lo tanto no ex
 ## Acceso y mutabilidad
 Al buscar un determinado archivo en IPFS lo que hace es buscarlo a través de su _CID_, el cual como dijimos es único. Esto funciona muy bien para cosas que no suelen cambiar, sin embargo en muchos casos, como este, no es así. Que una página sea estática no quiere decir que no pueda cambiar, el problema es que el _content addressing_ en IPFS es por su naturaleza **inmutable**. Cambiar un archivo haría que su _CID_ cambie, y por lo tanto también su _address_ para encontrarlo. Sería impráctico compartir un nuevo _CID_ cada vez que se actualice una página. Es por eso que con la ayuda de **_mutable pointers_** podemos compartir el _address_ del puntero una única vez y actualizarlo, al nuevo _CID_, cada vez que se haga un cambio.
 
+### IPNS
 
+### DNS Link
