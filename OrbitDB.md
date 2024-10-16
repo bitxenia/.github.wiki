@@ -119,10 +119,18 @@ cambio en una DB está firmada con esta key.
 defecto solo el creador de la DB puede, pero también se le puede pasar por 
 parámetro otras identities, o una wildcard para que cualquiera pueda escribir.
 
-Mas alla de las features, OrbitDB admite que la seguridad no es su fuerte [1],
+Mas alla de las features, OrbitDB admite que la seguridad [no es su fuerte](https://github.com/orbitdb/field-manual/blob/main/01_Tutorial/06_Identity_Permission.md#on-security),
 y recomiendan encriptar la información antes de añadirla a la DB.
 
-[1] https://github.com/orbitdb/field-manual/blob/main/01_Tutorial/06_Identity_Permission.md#on-security
+## Ejemplos
+
+### [Chat trivial](https://github.com/bitxenia/test-orbitdb/tree/main/trivial-chat)
+
+Aplicación de mensajería trivial, que sirve para probar la conexión de dos clientes
+con una misma base de datos.
+
+![render1729118004392](https://github.com/user-attachments/assets/9419b5d6-6b94-4419-9837-3f90204ab996)
+
 
 ---
 
