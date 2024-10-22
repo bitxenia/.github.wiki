@@ -46,9 +46,9 @@ Mirandolo desde el punto de vista de las aplicaciones comunitarias, estos servic
 ### Clusters colaborativos
 Entonces si no podemos usar servicios de _pinning_ porque no se cuenta con dinero o no se quiere centralizar, que se puede utilizar ya que igualmente va a ser necesario que hayan nodos que "pinneen" los datos.
 
-La alternativa son los cluster colaborativos. Estos son grupos de nodos de IPFS que actuan colaborativamente para "pinear" el contenido que se agregue al **cluster**, por uno o múltiples peers. Esto es muy poderoso, ya que podemos lograr que la propia gente elija colaborar con su nodo local para el "pinneo" de la aplicación. Logrando así, que potencialmente la propia gente que utiliza la aplicación sea la mantenga colaborativamente, perfecto para la filosofía de estas aplicaciones.
+La alternativa son los cluster colaborativos. Estos son grupos de nodos de IPFS que actuan colaborativamente para "pinear" el contenido que se agregue al **cluster**, por uno o múltiples peers. Esto es muy poderoso, ya que podemos lograr que la propia gente elija colaborar con su nodo local para el "pinneo" de la aplicación. Logrando así, que potencialmente la propia gente que utiliza la aplicación sea la que la mantenga colaborativamente, perfecto para la filosofía de estas aplicaciones.
 
-El problema de esta alternativa es que es muy poco utilizada, por lo tanto no existe actualmente una forma fácil de creación, seguimiento y descubrimiento de estos clusters. IPFS cuenta con una [página](https://collab.ipfscluster.io/) con algunos clusters de los cuales se puede colaborar, el problema es que estos clusters obligan a los nodos a "pinear" la totalidad de sus archivos, haciendolo poco conveniente.
+El problema de esta alternativa es que es muy poco utilizada, por lo tanto no existe actualmente una forma fácil de creación, seguimiento y descubrimiento de estos clusters. IPFS cuenta con una [página](https://collab.ipfscluster.io/) con algunos clusters de los cuales se puede colaborar, el problema es que estos clusters obligan a los nodos a "pinear" la totalidad de sus archivos, haciendolo poco conveniente. Hablaremos más en detalle de esto en Lineas de trabajo futuras.
 
 ## Acceso y mutabilidad
 Al buscar un determinado archivo en IPFS lo que hace es buscarlo a través de su _CID_, el cual como dijimos es único. Esto funciona muy bien para cosas que no suelen cambiar, sin embargo en muchos casos, como este, no es así. Que una página sea estática no quiere decir que no pueda cambiar, el problema es que el _content addressing_ en IPFS es por su naturaleza **inmutable**. Cambiar un archivo haría que su _CID_ cambie, y por lo tanto también su _address_ para encontrarlo. Sería impráctico compartir un nuevo _CID_ cada vez que se actualice una página. Es por eso que con la ayuda de **_mutable pointers_** podemos compartir el _address_ del puntero una única vez y actualizarlo, al nuevo _CID_, cada vez que se haga un cambio.
@@ -57,3 +57,49 @@ Al buscar un determinado archivo en IPFS lo que hace es buscarlo a través de su
 El _InterPlanetary Name System_ (IPNS) es un sistema para crear estos punteros mutables a _CIDs_ conocidos como **_names_** o **_IPNS names_**. Estos **_IPNS names_** pueden considerarse como enlaces que pueden actualizarse con el tiempo, conservando al mismo tiempo la verificabilidad del _content addressing_.
 
 ### DNS Link
+
+# Lineas de trabajo futuras
+
+En base al análisis realizado, se detectaron diversas lienas de trabajo futuras para el ecosistema de IPFS, las cuales mejorarían su compatibilidad para el desarollo y despliegue de, especialmente, aplicaciones comunitarias.
+
+## Mejora para clusters colaborativos
+
+Como mencionamos previamente, los clusters colaborativos son una alternativa para lograr la persistencia y disponibilidad de archivos, a través del "_pinneo_" de nodos colaborativos. La cual va muy de la mano con la filosofía de las aplicaciones comunitarias, ya que potencialmente la propia gente que utiliza la aplicación sea la que la mantenga colaborativamente. El problema es que actualmente casi no se utiliza esta alternativa, lo cual lleva a que por ejemplo, no haya una manera fácil de utilizarla, sin embargo esto tiene sus razones.
+
+### IPFS Cluster
+
+Para entender mejor por qué no se utiliza mucho esta forma de "pineo" y cuales son sus limitaciones, primero hay que entender que es lo que se utiliza. IPFS cuenta con una aplicación distribuida llamada IPFS Cluster, esta funciona a la par de los nodos de IPFS y permite mantener un conjunto global de "pines", alocando inteligentemente los items a sus nodos.
+
+Gracias a esta aplicación es posible la creación de clusters colaborativos. Los clusters colaborativos permiten que _peers_ individuales, que no son de confianza, se unan a un clúster IPFS como "seguidores" (sin permiso para modificar o editar el conjunto de pines).
+
+Para crear este cluster es necesario primero contar con algunos nodos confiables, aquellos que van a tener permitido modificar qué archivos son los que pertenecen al conjunto de "pines". Y es esta nuestra primera limitación, ya que no se puede permitir que cualquier nodo pueda modificar este conjunto, entonces es necesario contar con nodos propios que tengan ese rol.
+
+Otra cosa muy importante que se puede configurar sobre el cluster es el _replication factor_, este ajuste permite indicar a cuantos nodos se va a replicar cada archivo. Esto es muy importante porque permite que no sea obligatorio replicar la totalidad de los archivos en todos los nodos. 
+
+Sin embargo existe una limitación muy importante, IPFS Cluster no verifica si los seguidores realmente están "pineando" o no el contenido, ni cuánto espacio tienen ni otras métricas. Confía en todo lo que dicen. Eso significa que un seguidor malintencionado siempre puede fingir que tiene suficiente espacio, que se le asignen pines o fragmentos, pero al final no "pinea" nada. Un grupo formado por voluntarios aleatorios y que no son de confianza no puede usar, por ejemplo, factor de replicación de tres, porque esos 3 miembros podrían simplemente estar fingiendo "pinear" cosas. Es por eso que el escenario que mejor funciona es dejando que todos "pineen" todo y esperar que algunos de los _peers_ no sean maliciosos.
+
+Justamente de esa manera es como funcionan los clusters públicos actualmente, visibles en la [página de IPFS](https://collab.ipfscluster.io/), donde hay algunos que piden _gigabytes_, y hasta algunos _terabytes_ de información, para poder colaborar. Esto es algo totalmente inviable para que la gente pueda colaborar hasta un cierto almacenamiento, limitando mucho la posibilidad de ditribución de colaboradores.
+
+### Deployado, seguimiento y descubrimiento
+
+Habiendo hablado ya de las limitaciones más técnicas que se prensentan al usar cluster colaborativos, hay otro tipo de limitación que es el la falta de facilidad a lo hora de deployar, seguir y descubrir aplicaciones colaborativas que usen IPFS cluster.
+
+En primer lugar hablemos del deployado, actualmente si se quiere deployar la aplicación en un cluster colaborativo la única forma que existe es hacerlo de forma manual y crear un servicio que se ocupe de actualizar el conjunto de "pines" cuando sea necesario actualizarse. Si bien es factible, no es algo cómodo para todos y limita a decidirse ir por este camino. Lo ideal sería, que exista un servicio, parecido al ofrecido en los servicios de _pinning_, como es el caso de [_Fleek_](https://fleek.co/), donde al actualizar el repositorio ya se deployen los cambios. Facilitando asi su deployado en el cluster colaborativo.
+
+Parecido a lo anterior, alguien que quiera colaborar necesita ejecutar comandos manualmente que para mucha gente no sabe lo que está haceindo, lo cual también termina desincentivando y genernado que menos gente decida por colaborar.
+
+Por último no existe una manera fácil de presentar y descubrir nuevos o existentes proyectos comunitarios que la gente pueda optar por colaborar. Actualmente el único lugar donde prensentan proyectos públicos para colaborar es la [página de IPFS](https://collab.ipfscluster.io/), que ademas se ser bastante simple, depende de ellos si agregan un nuevo proyecto para presentar en esa página. Donde lo ideal sería que puedan publicarse nuevos proyectos junto a una descripción y que la gente pueda conocerlos y optar por colaborar de una manera mucho más sencilla.
+
+### Conclución
+
+Con esto concluimos que se presenta la oportunidad para una linea de trabajo futura focalizada en la mejora para clusters colaborativos. 
+
+En primer lugar una mejora técnica donde se mofique o se contruya por encima de IPFS cluster, que permita principalmente que en un clúster comunitario se asegure el "pineo" de información sin necesidad de tener que obligar a todos los colaboradores a "pinear" la totalidad de los archivos.
+
+En segundo lugar, la creación de una plataforma o aplicación, que permita la facilitación del deployado, seguimiento y descubrimiento de aplicaciones colaborativas.
+
+# Referencias
+- [IPFS docs](https://docs.ipfs.tech/)
+- [IPFS Cluster docs](https://ipfscluster.io/documentation/)
+- [IPFS public collaborative clusters](https://collab.ipfscluster.io/)
+- [Fleek](https://fleek.co/)
