@@ -1,5 +1,3 @@
-# OrbitDB
-
 Del README oficial de OrbitDB:
 > OrbitDB is a serverless, distributed, peer-to-peer database. OrbitDB uses
 IPFS as its data storage and **Libp2p Pubsub** to automatically sync databases with 
