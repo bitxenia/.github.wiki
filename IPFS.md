@@ -56,6 +56,12 @@ Al buscar un determinado archivo en IPFS lo que hace es buscarlo a través de su
 ### IPNS
 El _InterPlanetary Name System_ (IPNS) es un sistema para crear estos punteros mutables a _CIDs_ conocidos como **_names_** o **_IPNS names_**. Estos **_IPNS names_** pueden considerarse como enlaces que pueden actualizarse con el tiempo, conservando al mismo tiempo la verificabilidad del _content addressing_.
 
+Un _IPNS name_ es un _hash_ de una _public key_. Está asociado a un _IPNS record_ que contiene la ruta (/ipfs/CID) a la que se vincula y otra información. El titular de la clave privada puede firmar y publicar nuevos registros en cualquier momento.
+
+![image](https://github.com/user-attachments/assets/81a35854-47c8-4b11-bcd5-5c916c111a8f)
+
+Para entender mejor cómo funciona se puede encontrar detallado en los [docs de IPFS](https://docs.ipfs.tech/concepts/ipns/#how-ipns-works). 
+
 ### DNS Link
 
 # Lineas de trabajo futuras
@@ -102,4 +108,5 @@ En segundo lugar, la creación de una plataforma o aplicación, que permita la f
 - [IPFS docs](https://docs.ipfs.tech/)
 - [IPFS Cluster docs](https://ipfscluster.io/documentation/)
 - [IPFS public collaborative clusters](https://collab.ipfscluster.io/)
+- [DNSLink](https://dnslink.dev/)
 - [Fleek](https://fleek.co/)
