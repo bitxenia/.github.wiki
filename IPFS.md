@@ -60,9 +60,18 @@ Un _IPNS name_ es un _hash_ de una _public key_. Está asociado a un _IPNS recor
 
 ![image](https://github.com/user-attachments/assets/81a35854-47c8-4b11-bcd5-5c916c111a8f)
 
+IPNS cuenta con dos principales enfoques, donde su diferencia se encuentra en si se valora más la consistencia, o sea garantizar que los usuarios resuelvan el último registro IPNS publicado para el _name_ a riesgo de no poder resolverlo potencialmente. O disponibilidad, o sea resolver un registro IPNS válido, a costa de resolver potencialmente un registro desactualizado.
+
+Independientemente del enfoque de IPNS utilizadado, se va a localizar el registro IPNS a través de la [_Distributed Hash Table_ (DHT)](https://docs.ipfs.tech/concepts/dht/), en la cual todos los nodos de IPFS guardan, de forma colaborativa, su contenido. Por lo tanto, el DHT actúa básicamente como un "directorio" descentralizado donde la clave pública es un identificador que se puede buscar y que ayuda a localizar el registro IPNS que apunta al contenido deseado, entre otras funciones.
+
 Para entender mejor cómo funciona se puede encontrar detallado en los [docs de IPFS](https://docs.ipfs.tech/concepts/ipns/#how-ipns-works). 
 
-### DNS Link
+En terminos de las aplicaciones que venimos a analizar y especificamente para sitios web estaticos, IPNS es una muy buena forma de tener mutabilidad dentro de IPFS. El problema que tiene es que los _names_ son hashes, no son nombre legibles para humanos y esto es un problema, especialmente para un sitio web. A continuación analizamos 2 alternativas para solucionar este problema.
+
+### DNSLink
+IPNS no es la única forma de crear **_mutable pointers_** en IPFS. DNSLink
+
+### ENS
 
 # Lineas de trabajo futuras
 
