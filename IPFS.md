@@ -68,6 +68,8 @@ Para entender mejor cómo funciona se puede encontrar detallado en los [docs de 
 
 En terminos de las aplicaciones que venimos a analizar y especificamente para sitios web estaticos, IPNS es una muy buena forma de tener mutabilidad dentro de IPFS. El problema que tiene es que los _names_ son hashes, no son nombre legibles para humanos y esto es un problema, especialmente para un sitio web. A continuación analizamos 2 alternativas para solucionar este problema.
 
+(explicar como se puede utilizar con un cluster colaborativo a traves de pub sub)
+
 ### DNSLink
 IPNS no es la única forma de crear **_mutable pointers_** en IPFS. DNSLink
 
