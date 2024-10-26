@@ -56,7 +56,7 @@ Al buscar un determinado archivo en IPFS lo que hace es buscarlo a través de su
 ### IPNS
 El _InterPlanetary Name System_ (IPNS) es un sistema para crear estos punteros mutables a _CIDs_ conocidos como **_names_** o **_IPNS names_**. Estos **_IPNS names_** pueden considerarse como enlaces que pueden actualizarse con el tiempo, conservando al mismo tiempo la verificabilidad del _content addressing_.
 
-Un _IPNS name_ es un _hash_ de una _public key_. Está asociado a un _IPNS record_ que contiene la ruta (/ipfs/CID) a la que se vincula y otra información. El titular de la clave privada puede firmar y publicar nuevos registros en cualquier momento.
+Un _IPNS name_ es un _hash_ de una _public key_. Está asociado a un _IPNS record_ que contiene la ruta (/ipfs/CID) a la que se vincula, entre otra información. El titular de la clave privada puede firmar y publicar nuevos registros en cualquier momento.
 
 ![image](https://github.com/user-attachments/assets/81a35854-47c8-4b11-bcd5-5c916c111a8f)
 
@@ -64,7 +64,7 @@ IPNS cuenta con dos principales enfoques, donde su diferencia se encuentra en si
 
 Independientemente del enfoque de IPNS utilizadado, se va a localizar el registro IPNS a través de la [_Distributed Hash Table_ (DHT)](https://docs.ipfs.tech/concepts/dht/), en la cual todos los nodos de IPFS guardan, de forma colaborativa, su contenido. Por lo tanto, el DHT actúa básicamente como un "directorio" descentralizado donde la clave pública es un identificador que se puede buscar y que ayuda a localizar el registro IPNS que apunta al contenido deseado, entre otras funciones.
 
-Para entender mejor cómo funciona se puede encontrar detallado en los [docs de IPFS](https://docs.ipfs.tech/concepts/ipns/#how-ipns-works). 
+Para entender mejor cómo IPNS funciona se puede encontrar detallado en los [docs de IPFS](https://docs.ipfs.tech/concepts/ipns/#how-ipns-works). 
 
 En terminos de las aplicaciones que venimos a analizar y especificamente para sitios web estaticos, IPNS es una muy buena forma de tener mutabilidad dentro de IPFS. El problema que tiene es que los _names_ son hashes, no son nombres legibles para humanos y esto es un problema, especialmente para un sitio web. A continuación analizamos 2 alternativas para solucionar este problema.
 
