@@ -78,6 +78,13 @@ DNSLink actualmente es mucho más rápido que IPNS, utiliza nombres legibles por
 La más importante es que aunque DNS tenga claras ventajas, como que es un sistema distribuído y escalable, es también un sistema algo centralizado. Las autoridades centrales gestionan las raíces del DNS (ICANN, etc.). Y en base a esto sucede que DNS es fácil de censurar, a nivel de registrador como también de los ISP.
 
 ### ENS
+Entonces necesitamos una manera de tener nombres legibles pero sin utilizar DNS por los claros problemas que se presentan. Es aca donde entra ENS, _**Ethereum Name Service**_ es el protocolo de nombres descentralizado que se basa en la _Ethereum blockchain_. Funciona de manera similar a DNS, en el sentido de que los nombres ENS resuelven a nombres legibles para humanos. Como esto se hace en la _blockchain_ de Ethereum, es seguro, descentralizado y transparente.
+
+Lo que se puede hacer entonces es configurar un registro ENS para que se resuelva en la dirección IPNS, resolviendo el problema que IPNS tenía, proporcionando nombres legibles para humanos que son más fáciles de compartir y acceder.
+
+Cuando se quiera actualizar el contenido no es necesario modificar el registro ENS en sí, ya que siempre se va a apuntar al mismo _name_ de IPNS.
+
+Cabe aclarar que adquirir un dominio ENS tiene un costo, es un costo el cual no suele ser muy elevado y que vale pena por lo beneficios que mencionamos, especialmente para sitios web estáticos y también cualquier aplicación comunitaria.
 
 # Lineas de trabajo futuras
 
