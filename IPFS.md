@@ -66,12 +66,16 @@ Independientemente del enfoque de IPNS utilizadado, se va a localizar el registr
 
 Para entender mejor cómo funciona se puede encontrar detallado en los [docs de IPFS](https://docs.ipfs.tech/concepts/ipns/#how-ipns-works). 
 
-En terminos de las aplicaciones que venimos a analizar y especificamente para sitios web estaticos, IPNS es una muy buena forma de tener mutabilidad dentro de IPFS. El problema que tiene es que los _names_ son hashes, no son nombre legibles para humanos y esto es un problema, especialmente para un sitio web. A continuación analizamos 2 alternativas para solucionar este problema.
+En terminos de las aplicaciones que venimos a analizar y especificamente para sitios web estaticos, IPNS es una muy buena forma de tener mutabilidad dentro de IPFS. El problema que tiene es que los _names_ son hashes, no son nombres legibles para humanos y esto es un problema, especialmente para un sitio web. A continuación analizamos 2 alternativas para solucionar este problema.
 
 (explicar como se puede utilizar con un cluster colaborativo a traves de pub sub)
 
 ### DNSLink
-IPNS no es la única forma de crear **_mutable pointers_** en IPFS. DNSLink
+IPNS no es la única forma de crear **_mutable pointers_** en IPFS. DNSLink utiliza registros DNS TXT para asignar un nombre DNS (un dominio por ejemplo) a una dirección IPFS o a un nombre IPNS. ​​Como uno puede editar sus registros DNS, puede usarlos para que siempre apunten a la última versión de un objeto en IPFS.
+
+DNSLink actualmente es mucho más rápido que IPNS, utiliza nombres legibles por humanos y también puede apuntar a nombres IPNS. Por qué entonces no es la opción adecuada? Lo que sucede es que tiene un problema muy fundamental y es que se está usando DNS, el cual tiene claras deficiencias con la filosofía de estas aplicaciones. 
+
+La más importante es que aunque DNS tenga claras ventajas, como que es un sistema distribuído y escalable, es también un sistema algo centralizado. Las autoridades centrales gestionan las raíces del DNS (ICANN, etc.). Y en base a esto sucede que DNS es fácil de censurar, a nivel de registrador como también de los ISP.
 
 ### ENS
 
