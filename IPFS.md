@@ -84,7 +84,7 @@ Lo que se puede hacer entonces es configurar un registro ENS para que se resuelv
 
 Cuando se quiera actualizar el contenido no es necesario modificar el registro ENS en sí, ya que siempre se va a apuntar al mismo _name_ de IPNS.
 
-Cabe aclarar que adquirir un dominio ENS tiene un costo, es un costo el cual no suele ser muy elevado y que vale pena por lo beneficios que mencionamos, especialmente para sitios web estáticos y también cualquier aplicación comunitaria.
+Cabe aclarar que adquirir un dominio ENS tiene un costo, es un costo el cual no suele ser muy elevado y que vale pena por lo beneficios que mencionamos, especialmente para sitios web estáticos y también cualquier aplicación comunitaria. Pero si no es posible acceder a este servicio, se puede utilizar IPNS sin nombres legibles si así se desea.
 
 # Lineas de trabajo futuras
 
