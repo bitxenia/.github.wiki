@@ -80,7 +80,7 @@ La más importante es que aunque DNS tenga claras ventajas, como que es un siste
 ### ENS
 Entonces necesitamos una manera de tener nombres legibles pero sin utilizar DNS por los claros problemas que se presentan. Es aca donde entra ENS, _**Ethereum Name Service**_ es el protocolo de nombres descentralizado que se basa en la _Ethereum blockchain_. Funciona de manera similar a DNS, en el sentido de que los nombres ENS resuelven a nombres legibles para humanos. Como esto se hace en la _blockchain_ de Ethereum, es seguro, descentralizado y transparente.
 
-Lo que se puede hacer entonces es configurar un registro ENS para que se resuelva en la dirección IPNS, resolviendo el problema que IPNS tenía, proporcionando nombres legibles para humanos que son más fáciles de compartir y acceder.
+Lo que se puede hacer entonces es configurar un registro ENS para que se resuelva en la dirección IPNS, resolviendo el problema que IPNS tiene, proporcionando nombres legibles para humanos que son más fáciles de compartir y acceder.
 
 Cuando se quiera actualizar el contenido no es necesario modificar el registro ENS en sí, ya que siempre se va a apuntar al mismo _name_ de IPNS.
 
