@@ -12,6 +12,27 @@ No es posible "borrar" un archivo como tampoco es posible guardarlo a voluntad. 
 
 Para acceder a un archivo es necesario conectarse a la red e ingresar el hash correspondiente.
 
+
+## Plugins
+
+Es posible crear aplicaciones de comunicación con los llamados "plugin". Estos plugins deben ser hechos en java (o al menos el `main` debe estarlo) por decisión de diseño (alegando que Java es "más seguro"), no están aislados del sistema por lo que pueden acceder a toda la información que quieran. Se deben compilar y proveer el `.jar` correspondiente y cada usuario que quiera utilizarlo debe instalarlo en su respectivo nodo.
+
+Entre los plugins más usados en el ecosistema podemos nombrar:
+
+[WebOfTrust](https://github.com/hyphanet/plugin-WebOfTrust): se autodenomina un "spam filter" pudiendo puntuar (_trust values_) a cada usuario de forma que los que tienen puntaje muy bajo son catalogados como spammers y cualquier contenido que los involucre será filtrado.
+
+[Sone](https://github.com/Bombe/Sone): red social similar a Facebook en el que se pueden subir imágenes, comentar, conectarse con otras personas. Usa WebOfTrust para identificar a cada usuario.
+
+[Freemail](https://github.com/hyphanet/plugin-Freemail): un servicio de email dentro de Hyphanet que también depende de WebOfTrust.
+
+[Freetalk](https://github.com/hyphanet/plugin-Freetalk): sistema de foro.
+
+No hay una receta para implementar estos plugins ya que [la guía](https://github.com/ArneBab/freenet-plugin-bare-guide/blob/master/index.org) que existe está incompleta y hace años que no se actualiza (lo mismo pasa con los plugins en sí, llevan años sin actualizarse).
+
+La documentación brilla por su ausencia y cada plugin hace uso de la librería de `freenet` de una forma distinta lo cual hace difícil saber cuál es la forma correcta (de haberla) para crear un plugin de 0.
+
+Toda información que deba guardarse se debe hacer en una base de datos local administrada por el plugin (ya sea usando un archivo o una librería como podría ser `sqlite`) ya que no existe una base de datos distribuida en el ecosistema que lo facilite. Esto hace que cada nodo tenga la información sólo de aquellos nodos con los que interactúa, mientras más lo haga más datos va a tener que persistir. Además es necesario que el plugin tenga forma de garantizar la integridad de los datos sino podrían ser fácilmente manipulados por algún nodo generando inconsistencias para la apllicación (que a su vez debería poder manejar).
+
 # Casos de uso dentro de Hyphanet
 
 A continuación se documenta la forma de deployar cada caso de uso en la plataforma Hyphanet.
@@ -23,13 +44,6 @@ El caso más simple para empezar a conocer la plataforma.
 Hyphanet posee un software propio para poder agregar sitios llamado [jSite](https://github.com/hyphanet/wiki/wiki/jSite). Con el mismo, basta con seguir las instrucciones en la [documentación oficial](https://www.hyphanet.org/pages/documentation.html). Una vez finalizada la creación del sitio, el programa devolverá un hash el cual será necesario para poder acceder al sitio.
 
 <!-- Agregar imágenes del paso a paso -->
-
-## Repositorio de conocimientos
-
-
-## Mensajero en tiempo real
-
-
 
 # Referencias
 
