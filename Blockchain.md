@@ -39,3 +39,71 @@ http://127.0.0.1:1633/bzz/aa67d1c4493681b2c13d6aaf1da898ebb73a896f11fffdc6e0b187
 ### Desventajas
 
 - El uso de la red tiene un costo monetario (a través del token BZZ).
+
+### Levantar un nodo en la testnet Sepolia
+
+#### 1. Instalar bee
+
+Se pueden seguir los pasos de la documentación: https://docs.ethswarm.org/docs/bee/installation/install/#1-install-bee.
+
+#### 2. Obtener nodo Sepolia usando Infura
+
+Necesitamos un nodo de la testnet Sepolia para conectarnos, se podría levantar un nodo local, pero para facilidad de desarrollo vamos a utilizar el servicio Infura que provee dicho tipo de nodo.
+
+Crear una cuenta en https://www.infura.io/ y crear una API key siguiendo los pasos de su [documentación](https://docs.metamask.io/developer-tools/dashboard/get-started/create-api/). Luego, utilizar la API key creada en el siguiente paso.
+
+#### 3. Configuración del nodo
+
+Configurar el nodo cambiando el contenido del archivo `bee.yaml` con lo siguiente (recordar reemplazar la API key de Infura):
+
+```bash
+## Bee configuration - https://docs.ethswarm.org/docs/working-with-bee/configuration
+
+## config file (default is "/home/<user>/.bee.yaml")
+config: "/etc/bee/bee.yaml"
+## origins with CORS headers enabled
+cors-allowed-origins: ['*']
+## data directory (default "/home/<user>/.bee")
+data-dir: "/var/lib/bee"
+## cause the node to start in full mode
+full-node: false
+## ID of the Swarm network (default 1)
+network-id: 10
+## path to a file that contains password for decrypting keys
+password-file: "/var/lib/bee/password"
+## enable swap (default false)
+swap-enable: true
+## blockchain endpoint (default "")
+blockchain-rpc-endpoint: https://sepolia.infura.io/v3/<INFURA_API_KEY>
+## triggers connection to main network
+mainnet: false
+```
+
+Con esta configuración el nodo ya se debería estar conectando a la testnet en modo _ultra-light-node_ y es suficiente para que funcione en modo _read only_. Si se quiere deployar contenido a la red utilizando este nodo es necesario convertirlo a _light-node_, para eso hay que fondear el nodo con sETH y sBZZ que son las monedas utilizadas en la testnet.
+
+Para comprobar que todo esté bien se puede utilizar la herramienta [swarm-cli](https://github.com/ethersphere/swarm-cli/tree/master?tab=readme-ov-file#installation). Con el comando `swarm-cli status` deberíamos ver que estamos en modo _ultra-light_ y que hay peers conectados.
+
+#### 4. Fondear nodo
+
+Se requieren dos monedas: sETH y sBZZ. Primero conseguiremos sETH y luego convertiremos un poco de sETH en sBZZ.
+
+Para esto necesitamos la wallet Metamask que funciona mediante una extensión del navegador, se puede instalar desde su sitio web: https://metamask.io/download/.
+
+Una vez instalada Metamask activar la testnet Sepolia dentro de la extensión y seleccionarla.
+
+Para obtener sETH vamos a utilizar el faucet: https://www.alchemy.com/faucets/ethereum-sepolia. Crear una cuenta e ingresar el address de la wallet de Metamask. En unos minutos deberian aparecer 0.1 sETH en la wallet (tener en cuenta que con esta faucet sólo podemos obtener 0.1 sETH cada 72 horas).
+
+Ahora, para obtener sBZZ vamos a utilizar el exchange Uniswap.
+Ingresar a: https://app.uniswap.org/swap?outputCurrency=0x543dDb01Ba47acB11de34891cD86B675F04840db&inputCurrency=ETH y conectar la Metamask. Luego, activar _testnet mode_ en Uniswap. En Metamask, seleccionar la red Sepolia. Ahora en la UI de UniSwap debería aparecer el intercambio entre sETH y sBZZ, con obtener 100 sBZZ nos alcanza. Ejecutar el intercambio de monedas y en unos minutos debería aparecer sBZZ en nuestra wallet de Metamask. (Nota: si no vemos sBZZ en Metamask, hay que agregar la moneda a la lista de Metamask).
+
+Por último, nos quedaría enviar las monedas a la wallet del nodo. Para esto primero obtenemos el address del nodo [de la siguiente manera](https://docs.ethswarm.org/docs/bee/installation/install#3-find-bee-address):
+
+```bash
+sudo cat /var/lib/bee/keys/swarm.key
+```
+
+Esto nos devuelve un JSON que contiene un atributo _address_ que es el que nos interesa. Desde Metamask podemos enviar a dicha address (recordar agregar `0x` al inicio de la address) las monedas que tenemos. Con 0.05 sETH y 100 sBZZ estamos más que bien.
+
+Luego de hacer esto, utilizando `swarm-cli status` podemos corroborar que el nodo pasa a estar en modo _light_ y que en la wallet del nodo están los montos enviados.
+
+De esta forma, ya tenemos configurado un nodo de Swarm en la testnet Sepolia que puede deployar contenido en la red.
