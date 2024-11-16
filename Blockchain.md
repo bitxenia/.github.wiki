@@ -42,6 +42,8 @@ http://127.0.0.1:1633/bzz/aa67d1c4493681b2c13d6aaf1da898ebb73a896f11fffdc6e0b187
 
 ### Levantar un nodo en la testnet Sepolia
 
+Para el desarrollo vamos a estar utilizando un nodo testnet para no utilizar dinero real. Siguiendo estos pasos se podrá configurar dicho nodo.
+
 #### 1. Instalar bee
 
 Se pueden seguir los pasos de la documentación: https://docs.ethswarm.org/docs/bee/installation/install/#1-install-bee.
@@ -83,7 +85,9 @@ Con esta configuración el nodo ya se debería estar conectando a la testnet en 
 
 Para comprobar que todo esté bien se puede utilizar la herramienta [swarm-cli](https://github.com/ethersphere/swarm-cli/tree/master?tab=readme-ov-file#installation). Con el comando `swarm-cli status` deberíamos ver que estamos en modo _ultra-light_ y que hay peers conectados.
 
-#### 4. Fondear nodo
+#### 4. Fondear nodo (opcional)
+
+Este paso sólo es necesario si se quiere utilizar el nodo para subir contenido a la red.
 
 Se requieren dos monedas: sETH y sBZZ. Primero conseguiremos sETH y luego convertiremos un poco de sETH en sBZZ.
 
