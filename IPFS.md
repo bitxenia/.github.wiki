@@ -86,6 +86,18 @@ Cuando se quiera actualizar el contenido no es necesario modificar el registro E
 
 Cabe aclarar que adquirir un dominio ENS tiene un costo, es un costo el cual no suele ser muy elevado y que vale pena por lo beneficios que mencionamos, especialmente para sitios web estáticos y también cualquier aplicación comunitaria. Pero si no es posible acceder a este servicio, se puede utilizar IPNS sin nombres legibles si así se desea.
 
+### Enfoque
+En base a este analisis podemos concluir que la mejor forma de lograr el hosteo de una página web estática en IPFS es a través del uso de un cluster colaborativo compuesto por nodos confiables y nodos colaboradores, una dirección IPNS a la que actualizar con cada cambio y un nombre ENS para traducir de un nombre legible a la dirección IPNS.
+
+Este enfoque tiene, sin embargo, desventajas o cosas a encontrar como mejorar, dentro de las que se encuentran:
+
+- El más importante es la necesidad de tener al menos un nodo, pero preferentemente múltiples nodos, trusted. Estos nodos van a ser los encargados de administrar el cluster y actualizar el IPNS, esto sucede ya que no se puede liberar para que cualquiera pueda actualizar estos parametros.
+- Volver a descargar todo el pin al haber una actualización. Por cada cambio que sea haga en el directorio de la página, se va a pinear un nuevo directorio al cluster, significando que todos los colaboradores van a tener que descargar todo el directorio nuevamente. [posiblemente solucionable con (IPFS files API)](https://github.com/ipfs-cluster/ipfs-cluster/issues/166)
+- TTL de IPNS, el TTL es un parámetro que indica cuanto "vive" una actualización de ipns antes de tener que volver a buscarla al DHT, para hacer uso de la cache de IPNS. El problema que tiene esto es que si se pone un valor muy elevado, un gateway no va a ir a buscar la actualización hasta que se cumpla el periodo y por lo tanto no mostraría la actualización. Por otro lado si se pone un valor muy chico, siempre va a ir a buscarlo, generando latencia ya que no utilizaría el cache, pero mostraría siempre la última versión que encuentre.
+- Compartir claves privadas. Cómo la actualización de IPNS está firmada con una clave privada, todos los nodos trusted deberían tener la misma clave para todos poder potencialmente actualizar el registro IPNS, para evitar tener un único nodo con esa responabilidad, eliminando un punto de falla único.
+- 
+
+
 # Lineas de trabajo futuras
 
 En base al análisis realizado, se detectaron diversas lienas de trabajo futuras para el ecosistema de IPFS, las cuales mejorarían su compatibilidad para el desarollo y despliegue de, especialmente, aplicaciones comunitarias.
