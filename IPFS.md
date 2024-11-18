@@ -99,6 +99,7 @@ Este enfoque tiene, sin embargo, desventajas o cosas a encontrar como mejorar, d
 - Apertura de puertos, IPFS cluster utiliza el puerto 9096 para la comunicación entre nodos, el cual se tiene que abrir, se podría usar hole punching.
 - Automatización de levantar nodos trusted, los nodos trusted usan un config para iniciarse correctamente, actualmente se necesita configurar manualmente estos settings, por ejemplo el nombre del peer, el secret del cluster (para saber a que cluster pertenece) y la más importante la lista de trusted peers. Idealmente lo que se tendría que hacer es que no haya que configurar nada a mano, que el config pueda acualizarse "solo" por cada nodo trusted nuevo que se agregue al cluster.
 - Automatización de actualización de IPNS, los nodos trusted son los encargados de actualizar el IPNS, en un determinado momento solo 1 nodo debería enviar esta actualización. Lo que se podría hacer es que haya un servicio de detección de actualización que esté mirando un repositorio y al detectar un cambio envie la actualización IPNS, si se cae el nodo lider que otro trusted tome su lugar para encargarse de la actualizción.
+- 
 
 
 
