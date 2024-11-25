@@ -4,16 +4,17 @@ Creado por Ian Clarke, el mismo creador de [Hyphanet](https://github.com/bitxeni
 
 # Bases
 
-Siguiendo las bases de Hyphanet, y a diferencia de IPFS, Freenet busca ser una *computadora* distribuida donde cada peer es capaz de ejecutar código que contenga estado el cual tendrá eventual consistencia con los demás peers. Parecido a su antecesor, un contrato puede cachearse en varios peers si este es lo suficientemente popular y dejará de cachearse si deja de serlo. 
+Siguiendo las bases de Hyphanet, y a diferencia de IPFS, Freenet busca ser una _computadora_ distribuida donde cada peer es capaz de ejecutar código que contenga estado el cual tendrá eventual consistencia con los demás peers. Parecido a su antecesor, un contrato puede cachearse en varios peers si este es lo suficientemente popular y dejará de cachearse si deja de serlo.
 
 # Arquitectura
 
 ## Key-value
 
-Freenet es un *global key-value store* que se basa en la idea del *small-world routing* para la descentralización y escalabilidad. Las *keys* son código WebAssembly en dónde se especifican:
-1. Qué valores están permitidos en la *key*.
+Freenet es un _global key-value store_ que se basa en la idea del _small-world routing_ para la descentralización y escalabilidad. Las _keys_ son código WebAssembly en dónde se especifican:
+
+1. Qué valores están permitidos en la _key_.
 2. Bajo qué circunstancias el valor puede ser modificado.
-3. Cómo se puede sincronizar el valor eficientemente entre los *peers* de la red.
+3. Cómo se puede sincronizar el valor eficientemente entre los _peers_ de la red.
 
 ## Contratos
 
@@ -23,6 +24,15 @@ La base de la comunicación de las aplicaciones distribuidas son los contratos. 
 
 De momento una aplicación puede comunicarse con un contrato a través de un web socket. De esta forma se busca mantener el estado actualizado en la aplicación local ante un eventual cambio hecho por otro peer.
 
+## Diferencias con Hyphanet
+
+- Funcionalidad: Hyphanet es un _disco duro_ descentralizado mientras que Freenet busca ser una _computadora_ descentralizada.
+- Intercacción en tiempo real: Freenet permite a los usuarios subscribirse a los datos y ser notificado inmediatamente ante algún cambio del mismo. Esencial para aplicaciones de chat o interacción en tiempo real.
+- Lenguaje de programación: Hyphanet fue desarrollado en Java. Freenet está implementado en Rust haciéndolo más eficiente y pudiéndose integrar mejor a los distintos SO (Windows, Mac, Android, MacOS, etc).
+- Transparencia: Freenet está pensado como un posible reemplazo a World Wide Web.
+- Anonimato: La versión anterior fue diseñada con foco en el anonimato. La nueva versión no ofrece esta opción _out of the box_ sin embargo es posible crear un sistema por encima que provea cierta anonimidad.
+
 # Referencias
-[Freenet FAQ](https://freenet.org/faq/)
-[Small-World Routing](https://en.wikipedia.org/wiki/Small-world_routing)
+
+- [Freenet FAQ](https://freenet.org/faq/)
+- [Small-World Routing](https://en.wikipedia.org/wiki/Small-world_routing)
