@@ -1,4 +1,5 @@
 - [Hyphanet](https://github.com/bitxenia/.github/wiki/Hyphanet)
+- [Freenet](https://github.com/bitxenia/.github/wiki/Freenet)
 - [IPFS](https://github.com/bitxenia/.github/wiki/IPFS)
 - [OrbitDB](https://github.com/bitxenia/.github/wiki/OrbitDB)
 - [Blockchain](https://github.com/bitxenia/.github/wiki/Blockchain)
