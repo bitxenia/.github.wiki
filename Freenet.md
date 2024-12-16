@@ -16,9 +16,19 @@ Freenet es un _global key-value store_ que se basa en la idea del _small-world r
 2. Bajo qué circunstancias el valor puede ser modificado.
 3. Cómo se puede sincronizar el valor eficientemente entre los _peers_ de la red.
 
-## Contratos
+## Contracts
 
-La base de la comunicación de las aplicaciones distribuidas son los contratos. Estos contratos son código Rust compilado a WebAssembly donde una clase debe cumplir con la interfaz del contrato (`ContractInterface`). Este es encargado de mantener la consistencia del estado de la aplicación en los distintos peers. Está pensado para que la actualización sea eficiente de modo que los contratos se actualizan en base a las diferencias.
+La base de la comunicación de las aplicaciones distribuidas son los _contracts_. Estos _contracts_ son código Rust compilado a WebAssembly donde una clase debe cumplir con la interfaz del contrato (`ContractInterface`). Este es encargado de mantener la consistencia del estado de la aplicación en los distintos peers. Está pensado para que la actualización sea eficiente de modo que los _contracts_ se actualizan en base a las diferencias.
+
+### Contracts vs Smart Contracts
+
+|                                                      |  Contracts (Freenet)  |    Smart Contracts     |
+| :--------------------------------------------------: | :-------------------: | :--------------------: |
+|                   Descentralizado                    |          Si           |           Si           |
+|                  ¿Mantiene estado?                   |          Si           |           Si           |
+|       ¿Puede ejecutar código arbitrariamente?        | Si (limitación local) | Si (limitación global) |
+| ¿Se distribuye el estado entre distintas instancias? |          Si           |           No           |
+|                        ¿Pago?                        |          No           |           Si           |
 
 ## Comunicación
 
@@ -36,3 +46,6 @@ De momento una aplicación puede comunicarse con un contrato a través de un web
 
 - [Freenet FAQ](https://freenet.org/faq/)
 - [Small-World Routing](https://en.wikipedia.org/wiki/Small-world_routing)
+- [What Are Smart Contracts on the Blockchain and How Do They Work?](https://www.investopedia.com/terms/s/smart-contracts.asp)
+- [solidity - what are the technological limits of a smart contract?](https://ethereum.stackexchange.com/questions/93423/what-are-the-technological-limits-of-a-smart-contract)
+- [Freenet Network Topology](https://docs.freenet.org/architecture/p2p-network.html?highlight=limit#establishing-neighbor-connections)
