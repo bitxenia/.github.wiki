@@ -111,3 +111,9 @@ Esto nos devuelve un JSON que contiene un atributo _address_ que es el que nos i
 Luego de hacer esto, utilizando `swarm-cli status` podemos corroborar que el nodo pasa a estar en modo _light_ y que en la wallet del nodo están los montos enviados.
 
 De esta forma, ya tenemos configurado un nodo de Swarm en la testnet Sepolia que puede deployar contenido en la red.
+
+### Deploy
+
+1. Comprar stamps: `swarm-cli stamp buy --depth 20 --amount 30000000000`
+2. Exportar código como archivos estáticos: `npm run build`. Esto va a generar archivos en el directorio `/out`.
+3. Deployar en feed de Swarm: `swarm-cli feed upload ./out/ --identity main --stamp <STAMP_ID>`.
