@@ -117,3 +117,23 @@ De esta forma, ya tenemos configurado un nodo de Swarm en la testnet Sepolia que
 1. Comprar stamps: `swarm-cli stamp buy --depth 20 --amount 30000000000`
 2. Exportar código como archivos estáticos: `npm run build`. Esto va a generar archivos en el directorio `/out`.
 3. Deployar en feed de Swarm: `swarm-cli feed upload ./out/ --identity main --stamp <STAMP_ID>`.
+
+## Ethereum
+
+Para conectarnos a la red de Ethereum e interactuar con los smart contracts usamos la libreria web3.js desde el browser. La librería primero se tiene que conectar a un nodo de Ethereum, este nodo puede ser provisto por nosotros o podemos usar un servicio como Infura que provee nodos. Algunas preguntan que nos surgen son:
+
+- ¿Existen nodos públicos (o alguna especie de bootnodes) en Ethereum? Para no tener que usar un nodo de un servicio “centralizado”.
+    - Por lo que vi hasta ahora existen bootnodes pero no son nodos comunes de Ethereum, si no que solo sirven para que los full nodes normales puedan encontrar otros nodos.
+
+- ¿Se puede conectar web3.js directamente a algún bootnode de Ethereum?
+    - Por lo anterior, esto no tiene mucho sentido porque por más que pudieramos conectarnos, estos nodos no interactúan con smart contracts.
+    - Aunque si se pudiese obtener IPs de otros nodos y luego usar esos para conectarnos podría ser útil. (Investigar)
+
+- ¿Podemos correr un nodo de Ethereum en el browser? De esta forma web3.js se conectaría a este nodo y no a uno externo.
+    - En principio pareciera que no por almacenamiento y porque se usa devp2p? (A revisar)
+
+- ¿El estado de un smart contract se guarda completo en un nodo o se shardea de alguna forma?
+    - Se utiliza una estructura llamada Merkle Patricia Trie (https://ethereum.org/en/developers/docs/data-structures-and-encoding/patricia-merkle-trie/), no me queda del todo claro si un nodo tiene el árbol completo de cada smart contract o solo algunos nodos del árbol.
+
+- ¿Por qué no podríamos usar una testnet en producción?
+    - Por que no es _reliable_ como la red productiva. Se puede resetear o eliminar en cualquier momento (como ya pasó con [Rinkeby](https://blog.ethereum.org/2022/06/21/testnet-deprecation))
