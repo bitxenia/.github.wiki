@@ -5,6 +5,7 @@ Queremos responder las siguientes incógnitas:
 - **Viabilidad**: ¿Que tan viable es crear una aplicación comunitaria para cada uno de estos ecosistemas?
   - **Escalabilidad** (en almacenamiento y en velocidad de respuesta)
 - **Performance**: ¿Cuán _rápido_ es cada ecosistema?
+  - **Latencia**
 
 
 ## Métricas
