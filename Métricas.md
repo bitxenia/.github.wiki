@@ -5,10 +5,11 @@ Queremos responder las siguientes incógnitas:
 - **Facilidad de despliegue**: ¿Qué tan fácil es desplegar en cada ecosistema?
   - Por ejemplo, ¿es posible automatizar el depliegue?, ¿cuánto tiempo puede tomar desde que se tiene un feature desarrollado hasta que se encuentra productivo?
 - **Viabilidad**: ¿Que tan viable es crear una aplicación comunitaria para cada uno de estos ecosistemas?
+  - Por ejemplo, ¿qué tan fácil es unirse a colaborar?
+- **Performance**: ¿Cómo se comporta cada ecosistema?
+  - **Latencia**
   - **Escalabilidad** (en almacenamiento y en velocidad de respuesta)
   - **Tolerancia a fallos** (¿qué pasa si se cae alguna parte del sistema?)
-- **Performance**: ¿Cuán _rápido_ es cada ecosistema?
-  - **Latencia**
 
 
 ## Métricas
