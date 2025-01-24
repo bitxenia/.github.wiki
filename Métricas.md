@@ -15,7 +15,9 @@ Queremos responder las siguientes incógnitas:
 
 Las métricas que vamos a utilizar para medir y luego comparar cada uno de los ecosistemas son:
 
-(A definir)
+- **Costos**
+  - Blockchain: gas fees (por ej)
+
 
 ## Ecosistemas
 
