@@ -12,7 +12,9 @@ Las métricas que vamos a utilizar para medir y luego comparar cada uno de los e
 
 (A definir)
 
-## Blockchain
+## Ecosistemas
+
+### Blockchain
 
 Herramientas para observabilidad:
 - [Blocktorch](https://docs.blocktorch.xyz/)
