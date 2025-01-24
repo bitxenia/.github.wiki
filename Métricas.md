@@ -2,6 +2,7 @@ Queremos responder las siguientes incógnitas:
 
 - **Costos**: ¿Cuánto nos cuesta (monetariamente) desplegar y mantener un servicio en cada ecosistema?
 - **Facilidad de despliegue**: ¿Qué tan fácil es desplegar en cada ecosistema?
+  - Por ejemplo, ¿es posible automatizar el depliegue?, ¿cuánto tiempo puede tomar desde que se tiene un feature desarrollado hasta que se encuentra productivo?
 - **Viabilidad**: ¿Que tan viable es crear una aplicación comunitaria para cada uno de estos ecosistemas?
   - **Escalabilidad** (en almacenamiento y en velocidad de respuesta)
 - **Performance**: ¿Cuán _rápido_ es cada ecosistema?
