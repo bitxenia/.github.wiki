@@ -137,3 +137,8 @@ Para conectarnos a la red de Ethereum e interactuar con los smart contracts usam
 
 - ¿Por qué no podríamos usar una testnet en producción?
     - Por que no es _reliable_ como la red productiva. Se puede resetear o eliminar en cualquier momento (como ya pasó con [Rinkeby](https://blog.ethereum.org/2022/06/21/testnet-deprecation))
+
+### Limitaciones
+
+En cuanto a la parte comunitaria de nuestro trabajo, Ethereum lo cumple a medias. Por ejemplo, algunas limitaciones en este aspecto son:
+- Como cada _smart contract_ es inmutable, cuando se tenga que cambiar algo del código hay que deployar uno nuevo lo cuál implica una nueva dirección dentro de la blockchain. Esto implica realizar ciertas estrategias para la migración de los datos de un smart contract al nuevo (ver: https://docs.alchemy.com/docs/upgradeable-smart-contracts)
