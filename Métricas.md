@@ -27,3 +27,7 @@ Las métricas que vamos a utilizar para medir y luego comparar cada uno de los e
 Herramientas para observabilidad:
 - [Blocktorch](https://docs.blocktorch.xyz/)
 - [Tenderly](https://tenderly.co/)
+
+### IPFS
+
+- [Netdata](https://www.netdata.cloud/)
