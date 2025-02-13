@@ -32,4 +32,4 @@ Herramientas para observabilidad:
 
 - [Netdata](https://www.netdata.cloud/)
 - https://docs.ipfs.tech/concepts/measuring
-- https://probelab.io/
+- https://probelab.io/ (por lo que vi, miden Web3 en general incluyendo Ethereum)
