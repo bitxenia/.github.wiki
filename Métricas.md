@@ -31,3 +31,4 @@ Herramientas para observabilidad:
 ### IPFS
 
 - [Netdata](https://www.netdata.cloud/)
+- https://docs.ipfs.tech/concepts/measuring
