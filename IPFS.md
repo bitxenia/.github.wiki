@@ -143,6 +143,9 @@ En primer lugar una mejora técnica donde se mofique o se contruya por encima de
 
 En segundo lugar, la creación de una plataforma o aplicación, que permita la facilitación del deployado, seguimiento y descubrimiento de aplicaciones colaborativas.
 
+## Mejora en distribución de espacio utilizado con nodos
+Actualmente los colaboradores tienen que replicar toda la información de la aplicación que desean colaborar. Esto es un problema ya que no escalaría bien cuanto más crece. Se tiene que encontrar la forma de que idealemente, no sea necesario que todos tengan todo. Teniendo en cuenta el problema de bizantinos similar a lo explicado anteriormente con ipfs cluster, donde no podemos estar seguros si alguien está o no verdaderamente replicando algo.
+
 # Referencias
 - [IPFS docs](https://docs.ipfs.tech/)
 - [IPFS Cluster docs](https://ipfscluster.io/documentation/)
