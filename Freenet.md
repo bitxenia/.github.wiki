@@ -42,6 +42,10 @@ De momento una aplicación puede comunicarse con un contrato a través de un web
 - Transparencia: Freenet está pensado como un posible reemplazo a World Wide Web.
 - Anonimato: La versión anterior fue diseñada con foco en el anonimato. La nueva versión no ofrece esta opción _out of the box_ sin embargo es posible crear un sistema por encima que provea cierta anonimidad.
 
+# Conclusiones
+
+Si bien la idea del ecosistema es la que más se acerca a nuestra visión, pasado el mes de febrero y aún sin una versión estable y funcional para utilizar, se decidió activar el plan de contingencia planeado. Dicho plan consiste en descartar el ecosistema de Freenet y agregar preguntas de evaluación (respecto a la performance) a los demás ecosistemas donde sí se pudo desarrollar los casos de uso.
+
 # Referencias
 
 - [Freenet FAQ](https://freenet.org/faq/)
